@@ -1,0 +1,42 @@
+name: Bug report
+description: Screen stuck, sensors missing, crashes, etc.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Diagnostics report is the most useful thing to attach: in Phosphor, open the Diagnostics tab and click Export report.
+  - type: input
+    id: cooler
+    attributes:
+      label: Cooler model
+      placeholder: e.g. Frozen Warframe 360 Ultra ARGB
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Phosphor version
+      description: Shown under the logo in the app (e.g. v1.5.0)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw on the screen and in the app (the status line under the preview helps).
+    validations:
+      required: true
+  - type: textarea
+    id: devmgr
+    attributes:
+      label: Device Manager
+      description: Does USBDISPLAY show a warning? Any "Unknown USB Device (Port Reset Failed)"? Screenshots welcome.
+  - type: textarea
+    id: log
+    attributes:
+      label: Diagnostics report or log
+      description: |
+        Diagnostics tab → Export report, or Activity log tab → Copy log for support. Both remove your Windows user name.
+        (The raw file is `%APPDATA%\Phosphor\logs\phosphor.log`; it has your user name in some paths.)
+      render: text
