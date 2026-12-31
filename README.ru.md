@@ -4,7 +4,7 @@ Phosphor TR — приложение для экранов кулеров Therma
 
 ## Установка
 
-1. Скачайте `Phosphor-TR-Setup-0.1.0-x64.exe` на странице [Releases](https://github.com/wertix-x/phosphor-tr/releases). Нужна 64-разрядная Windows 10 или 11.
+1. Скачайте установщик `Phosphor-TR-Setup-…-x64.exe` на странице [Releases](https://github.com/wertix-x/phosphor-tr/releases/latest). Нужна 64-разрядная Windows 10 или 11.
 2. Закройте TRCC и предыдущую копию Phosphor TR через значки в трее. Запустите установщик. В нём можно выбрать автозапуск при входе в Windows.
 3. Откройте Phosphor TR. Язык меняется в **Settings → Interface → Language**. Закрытие окна оставляет экран включённым; для полного выхода выберите **Exit** в меню значка возле часов.
 

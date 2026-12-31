@@ -1,5 +1,5 @@
 #define AppName "Phosphor TR"
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 #define AppExe "Phosphor-TR.exe"
 #define ProjectURL "https://github.com/wertix-x/phosphor-tr"
 

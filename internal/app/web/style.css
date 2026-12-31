@@ -278,8 +278,8 @@ input[type=range] { accent-color: var(--accent); }
 .statline b.st-streaming { color: var(--ok); }
 .statline b.st-recovering { color: var(--bad); }
 .statline .model { color: #b4bfd0; }
-.device-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-.device-actions .btn { width: 100%; }
+.device-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.device-actions .btn { width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .device-actions .btn[hidden] { display: none; }
 
 /* theme gallery */
