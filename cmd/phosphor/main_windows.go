@@ -11,7 +11,6 @@ import (
 	"fmt"
 	"net/url"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"runtime"
 	"runtime/debug"
@@ -502,13 +501,9 @@ func (w *window) browser() {
 	}
 	// Not w.url: the browser's history would keep the token. The address
 	// carries a code that works once, for a minute.
-	cmd := exec.Command(secdir.System("rundll32.exe"), "url.dll,FileProtocolHandler", w.browserURL())
-	err := lowpriv.Apply(cmd)
+	err := openBrowser(w.browserURL())
 	if err == nil {
-		if err = cmd.Start(); err == nil {
-			_ = cmd.Process.Release()
-			return
-		}
+		return
 	}
 	logx.Error("opening the UI in the browser: %v", err)
 	messageBox("Phosphor", "The Phosphor window couldn't be opened, and neither could your browser:\n\n"+err.Error()+"\n\nPhosphor keeps driving the screen. See the log in %APPDATA%\\Phosphor\\logs.")

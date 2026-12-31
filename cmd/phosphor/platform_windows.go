@@ -488,16 +488,26 @@ func xmlEsc(s string) string {
 	return r.Replace(s)
 }
 
-// OpenPath shows a folder in Explorer, started by its full path and without
-// admin rights (an elevated Explorer loads this user's shell extensions).
+// OpenPath opens web links in the default browser and folders in Explorer.
+// Launch both with the user's ordinary rights.
 func (winPlatform) OpenPath(p string) error {
+	if strings.HasPrefix(p, "https://") || strings.HasPrefix(p, "http://") {
+		return openBrowser(p)
+	}
 	win, err := windows.KnownFolderPath(windows.FOLDERID_Windows, 0)
 	if err != nil {
 		if win, err = windows.GetSystemWindowsDirectory(); err != nil {
 			return err
 		}
 	}
-	cmd := exec.Command(filepath.Join(win, "explorer.exe"), p)
+	return startAsUser(exec.Command(filepath.Join(win, "explorer.exe"), p))
+}
+
+func openBrowser(url string) error {
+	return startAsUser(exec.Command(secdir.System("rundll32.exe"), "url.dll,FileProtocolHandler", url))
+}
+
+func startAsUser(cmd *exec.Cmd) error {
 	if err := lowpriv.Apply(cmd); err != nil {
 		return err
 	}

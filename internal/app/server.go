@@ -484,6 +484,8 @@ func (s *Server) api(w http.ResponseWriter, r *http.Request) {
 		logx.Info("user: opening a device report")
 		if err := a.Plat.OpenPath(u); err != nil {
 			logx.Warn("opening %q: %v", u, err)
+			httpErr(w, http.StatusInternalServerError, err)
+			return
 		}
 		writeJSON(w, u)
 	case path == "open":
@@ -1171,13 +1173,13 @@ func usbID(device string) string {
 	return ""
 }
 
-// reportURL builds a pre-filled GitHub device report. It carries the USB id
-// (not the serial number), the panel line and the app version only.
+// reportURL builds a pre-filled GitHub device report with panel information
+// and recent diagnostics.
 func reportURL(a *App) string {
 	st := a.Link.Status()
 	hw := usbID(st.Device)
 	cooler := a.Config().Brand
-	notes := fmt.Sprintf("Phosphor %s\nState: %s\nAuto-recoveries: %d", Version, st.State, st.Recoveries)
+	notes := fmt.Sprintf("Phosphor TR %s\nState: %s\nAuto-recoveries: %d", Version, st.State, st.Recoveries)
 	if st.LastError != "" {
 		notes += "\nLast error: " + logx.Sanitize(st.LastError)
 	}
@@ -1209,7 +1211,7 @@ func reportURL(a *App) string {
 	q.Set("hwid", hw)
 	q.Set("profile", st.ProfileText)
 	q.Set("notes", notes)
-	return "https://github.com/Expos-AI/phosphor/issues/new?" + q.Encode()
+	return "https://github.com/wertix-x/phosphor-tr/issues/new?" + q.Encode()
 }
 
 // supportLog is the recent log with the user name removed, plus the last
