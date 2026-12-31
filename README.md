@@ -51,4 +51,4 @@
 
 ![Настройки Phosphor TR: выбран русский язык](docs/media/settings-ru.png)
 
-Доработка [Phosphor](https://github.com/Expos-AI/phosphor), лицензия [MIT](LICENSE). Репозиторий поддерживает [@wertix-x](https://github.com/wertix-x).
+Доработка [Phosphor](https://github.com/Expos-AI/phosphor), лицензия [MIT](LICENSE).
